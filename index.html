@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>the chihaya effect</title>
+  <!-- Google Fonts: Pixel + Nunito + Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tombol Mute/Unmute Audio -->
+  <button id="audio-toggle" class="audio-btn" aria-label="Toggle Sound" title="Suara">
+    <span id="audio-icon">🔊</span>
+  </button>
+
+  <!-- Lapisan Partikel Dekoratif Background -->
+  <div id="bg-decor" class="bg-decor" aria-hidden="true"></div>
+
+  <!-- Wadah Utama Scene -->
+  <main id="arcade-app" class="app-container">
+
+    <!-- ==================== SCENE 01: INSERT COIN TO START ==================== -->
+    <section id="scene-01" class="scene active">
+      <div class="scene-01-wrapper">
+        <div class="neon-heart-wrapper" aria-hidden="true">
+          <div class="neon-heart">♥</div>
+        </div>
+
+        <div class="arcade-cabinet" id="arcade-cabinet">
+          <div class="cabinet-marquee">
+            <span class="marquee-text">OUR LITTLE UNIVERSE</span>
+          </div>
+
+          <div class="cabinet-screen" id="cabinet-screen">
+            <div class="screen-scanlines"></div>
+            <div class="screen-content">
+              <div class="pixel-badge">★ month one of forever ★</div>
+              <h1 class="game-title pixel-reveal">LITTLE LOVE<br>ARCADE</h1>
+
+              <div class="mascots-stage">
+                <div class="mascot mascot-left" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges">
+                    <rect x="4" y="2" width="8" height="2" fill="#FF6B8B"/>
+                    <rect x="3" y="4" width="10" height="6" fill="#FFE0D2"/>
+                    <rect x="5" y="6" width="2" height="2" fill="#4A2B36"/>
+                    <rect x="9" y="6" width="2" height="2" fill="#4A2B36"/>
+                    <rect x="4" y="8" width="2" height="1" fill="#FFB3C6"/>
+                    <rect x="10" y="8" width="2" height="1" fill="#FFB3C6"/>
+                    <rect x="4" y="10" width="8" height="4" fill="#90D5FF"/>
+                    <rect x="5" y="14" width="2" height="2" fill="#4A2B36"/>
+                    <rect x="9" y="14" width="2" height="2" fill="#4A2B36"/>
+                  </svg>
+                </div>
+
+                <div class="mascot-heart">♥</div>
+
+                <div class="mascot mascot-right" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges">
+                    <rect x="3" y="2" width="10" height="2" fill="#FFB3C6"/>
+                    <rect x="2" y="3" width="2" height="2" fill="#E63946"/>
+                    <rect x="3" y="4" width="10" height="6" fill="#FFE0D2"/>
+                    <rect x="5" y="6" width="2" height="2" fill="#4A2B36"/>
+                    <rect x="9" y="6" width="2" height="2" fill="#4A2B36"/>
+                    <rect x="4" y="8" width="2" height="1" fill="#FF8FAB"/>
+                    <rect x="10" y="8" width="2" height="1" fill="#FF8FAB"/>
+                    <rect x="4" y="10" width="8" height="4" fill="#FF8FAB"/>
+                    <rect x="5" y="14" width="2" height="2" fill="#4A2B36"/>
+                    <rect x="9" y="14" width="2" height="2" fill="#4A2B36"/>
+                  </svg>
+                </div>
+              </div>
+
+              <button id="btn-start-game" class="btn-pixel btn-pulse">
+                START GAME
+              </button>
+
+              <p class="blink-text">INSERT COIN TO CONTINUE</p>
+            </div>
+          </div>
+
+          <div class="cabinet-controls">
+            <div class="joystick">
+              <div class="joystick-ball"></div>
+              <div class="joystick-stick"></div>
+            </div>
+
+            <div class="coin-slot-area" id="coin-slot-area">
+              <div class="coin-anim" id="coin-anim">¢</div>
+              <div class="coin-slot">
+                <div class="slot-hole"></div>
+              </div>
+              <span class="slot-label">25¢ LOVE</span>
+            </div>
+
+            <div class="arcade-buttons">
+              <span class="arc-btn btn-red"></span>
+              <span class="arc-btn btn-yellow"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 02: THE LOVE QUIZ ==================== -->
+    <section id="scene-02" class="scene">
+      <div class="quiz-wrapper">
+        <div class="level-header">
+          <div class="level-badge">LEVEL 01: THE LOVE QUIZ</div>
+          <div class="score-pill">
+            <span class="heart-icon">♥</span>
+            <span id="quiz-score">0</span> PTS
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="Quiz progress">
+          <div class="progress-fill" id="quiz-progress"></div>
+        </div>
+
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-guide">
+            <div class="guide-mascot" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="42" height="42" shape-rendering="crispEdges">
+                <rect x="3" y="2" width="10" height="2" fill="#FFB3C6"/>
+                <rect x="2" y="3" width="2" height="2" fill="#E63950"/>
+                <rect x="3" y="4" width="10" height="6" fill="#FFE0D2"/>
+                <rect x="5" y="6" width="2" height="2" fill="#4A2B36"/>
+                <rect x="9" y="6" width="2" height="2" fill="#4A2B36"/>
+                <rect x="4" y="8" width="2" height="1" fill="#FF8FAB"/>
+                <rect x="10" y="8" width="2" height="1" fill="#FF8FAB"/>
+                <rect x="4" y="10" width="8" height="4" fill="#FF8FAB"/>
+                <rect x="5" y="14" width="2" height="2" fill="#4A2B36"/>
+                <rect x="9" y="14" width="2" height="2" fill="#4A2B36"/>
+              </svg>
+            </div>
+            <p class="guide-speech" id="guide-speech">Pick the right answer to earn 100 ♥ points!</p>
+          </div>
+
+          <div class="question-meta">QUESTION <span id="question-num">1</span> / 5</div>
+          <h2 class="question-text" id="question-text">Loading question...</h2>
+
+          <div class="options-list" id="options-list"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+          <button id="btn-next-question" class="btn-pixel btn-next-q hidden">
+            NEXT QUESTION ➜
+          </button>
+        </div>
+
+        <div class="quiz-result hidden" id="quiz-result">
+          <div class="result-trophy" aria-hidden="true">🏆</div>
+          <h2 class="result-title">QUIZ COMPLETED!</h2>
+          <p class="result-subtitle">YOU KNOW US SO WELL!</p>
+
+          <div class="result-score-box">
+            <span class="score-label">TOTAL HEART POINTS</span>
+            <span class="score-value"><span id="final-score">500</span> ♥</span>
+          </div>
+
+          <div class="ticket-printer" id="ticket-printer">
+            <div class="printer-slot"></div>
+            <div class="victory-ticket" id="victory-ticket">
+              <span>★ ADMIT TWO ★</span>
+              <strong>MEMORY GALLERY</strong>
+              <small>NO. 0214-LOVE</small>
+            </div>
+          </div>
+
+          <button id="btn-unlock-memories" class="btn-pixel btn-pulse">
+            UNLOCK MEMORY COLLECTION
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 03: OUR MEMORY COLLECTION ==================== -->
+    <section id="scene-03" class="scene">
+      <div class="memory-wrapper">
+        <div class="level-header">
+          <div class="level-badge">LEVEL 02: OUR LITTLE MEMORIES</div>
+          <div class="score-pill">
+            <span class="heart-icon">★</span>
+            4 COLLECTIBLES
+          </div>
+        </div>
+
+        <p class="memory-intro">Tap any polaroid card to open our memory album ♡</p>
+        <div class="memory-grid" id="memory-grid"></div>
+
+        <div class="memory-footer">
+          <button id="btn-next-level" class="btn-pixel btn-pulse">
+            NEXT LEVEL ➜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 04: THE FINAL GIFT ==================== -->
+    <section id="scene-04" class="scene">
+      <div class="gift-wrapper">
+        <div class="level-header">
+          <div class="level-badge">FINAL LEVEL: A GIFT FOR YOU</div>
+          <div class="score-pill">
+            <span class="heart-icon">♥</span>
+            STAGE 04
+          </div>
+        </div>
+
+        <div class="gift-stage" id="gift-stage">
+          <div class="gift-box-area" id="gift-box-area">
+            <div class="gift-glow" id="gift-glow"></div>
+
+            <div class="envelope-wrapper" id="envelope-wrapper">
+              <div class="envelope" id="envelope">
+                <div class="env-flap"></div>
+                <div class="env-body">
+                  <div class="env-seal">♥</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gift-box" id="gift-box">
+              <div class="gift-lid" id="gift-lid">
+                <div class="ribbon-bow" id="ribbon-bow">
+                  <span class="bow-loop bow-left"></span>
+                  <span class="bow-loop bow-right"></span>
+                  <span class="bow-center"></span>
+                </div>
+                <div class="lid-band"></div>
+              </div>
+              <div class="gift-body">
+                <div class="body-band-v"></div>
+                <div class="body-band-h"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gift-caption" id="gift-caption">
+            <h2 class="gift-title">YOU HAVE A SPECIAL GIFT!</h2>
+            <p class="gift-subtitle">Something I've been saving just for you.</p>
+            <button id="btn-open-gift" class="btn-pixel btn-pulse">
+              OPEN YOUR GIFT
+            </button>
+          </div>
+        </div>
+
+        <div class="letter-container hidden" id="letter-container">
+          <article class="love-letter">
+            <div class="wax-seal" aria-hidden="true">♥</div>
+            <h2 class="letter-salutation" id="letter-salutation">to the girl who got me,</h2>
+            <div class="letter-body" id="letter-body"></div>
+          </article>
+
+          <div class="ending-block">
+            <div class="ending-mascots" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges">
+                <rect x="4" y="2" width="8" height="2" fill="#FF6B8B"/>
+                <rect x="3" y="4" width="10" height="6" fill="#FFE0D2"/>
+                <rect x="5" y="6" width="2" height="2" fill="#4A2B36"/>
+                <rect x="9" y="6" width="2" height="2" fill="#4A2B36"/>
+                <rect x="4" y="8" width="2" height="1" fill="#FFB3C6"/>
+                <rect x="10" y="8" width="2" height="1" fill="#FFB3C6"/>
+                <rect x="4" y="10" width="8" height="4" fill="#90D5FF"/>
+                <rect x="5" y="14" width="2" height="2" fill="#4A2B36"/>
+                <rect x="9" y="14" width="2" height="2" fill="#4A2B36"/>
+              </svg>
+              <span class="mascot-heart">♥</span>
+              <svg viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges">
+                <rect x="3" y="2" width="10" height="2" fill="#FFB3C6"/>
+                <rect x="2" y="3" width="2" height="2" fill="#E63946"/>
+                <rect x="3" y="4" width="10" height="6" fill="#FFE0D2"/>
+                <rect x="5" y="6" width="2" height="2" fill="#4A2B36"/>
+                <rect x="9" y="6" width="2" height="2" fill="#4A2B36"/>
+                <rect x="4" y="8" width="2" height="1" fill="#FF8FAB"/>
+                <rect x="10" y="8" width="2" height="1" fill="#FF8FAB"/>
+                <rect x="4" y="10" width="8" height="4" fill="#FF8FAB"/>
+                <rect x="5" y="14" width="2" height="2" fill="#4A2B36"/>
+                <rect x="9" y="14" width="2" height="2" fill="#4A2B36"/>
+              </svg>
+            </div>
+
+            <h3 class="ending-title">SITUATIONSHIP SUCCESSFULLY CLEARED.</h3>
+            <p class="ending-level">ANOTHER LEVEL COMPLETED ♡</p>
+            <p class="ending-desc">Here's to more memories, more laughter, and more levels together.</p>
+
+            <button id="btn-play-again" class="btn-pixel btn-pulse">
+              PLAY AGAIN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <!-- Modal Detail Album (Di luar section agar full screen di HP) -->
+  <div class="memory-modal hidden" id="memory-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-photo-frame">
+        <img id="modal-img" src="" alt="Memory photo" class="modal-img hidden" />
+        <div id="modal-placeholder" class="modal-placeholder"></div>
+      </div>
+      <div class="modal-meta">
+        <span class="modal-num" id="modal-num">01</span>
+      </div>
+      <h3 class="modal-title" id="modal-title">Judul</h3>
+      <p class="modal-desc" id="modal-desc">Deskripsi kenangan.</p>
+      <button id="btn-close-modal" class="btn-pixel btn-close-modal">
+        CLOSE
+      </button>
+    </div>
+  </div>
+
+  <!-- Overlay Animasi Pintu Arcade Terbuka (Di luar section agar full screen di HP) -->
+  <div class="arcade-doors hidden" id="arcade-doors" aria-hidden="true">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+    <div class="door-message">FINAL LEVEL<br>UNLOCKED!</div>
+  </div>
+
+  <!-- Musik Latar (Scene 03 sampai Akhir) -->
+  <audio id="bg-music" src="assets/audio/lagu.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
