@@ -53,7 +53,7 @@ const CONFIG = {
       num: "04",
       title: "a very sei xmas",
       image: "assets/image/4.jpg",
-      description: "irst christmas with my girl. could get used to spending every dec like this."
+      description: "first christmas with my girl. could get used to spending every dec like this."
     }
   ],
 
